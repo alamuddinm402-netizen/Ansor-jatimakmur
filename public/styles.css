@@ -24,11 +24,14 @@ body.dark-mode {
   --nu-soft: #1a3326;
 }
 
-html, body {
-  overscroll-behavior-y: none !important;
-  overscroll-behavior: none !important;
-  overflow-x: hidden;
+html {
+  height: auto;
+  min-height: 100%;
   max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -40,11 +43,15 @@ html, body {
 }
 
 body {
+  height: auto;
+  min-height: 100dvh;
+  max-width: 100%;
   background: var(--bg-body);
   color: var(--text-main);
-  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  overscroll-behavior-y: contain;
   transition: background 0.3s, color 0.3s;
-  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hidden {
@@ -289,7 +296,7 @@ body.dark-mode .role-tab { color: #cbd5e1; }
 .hub-header {
   background: linear-gradient(160deg, var(--nu-dark) 0%, var(--nu-primary) 65%, var(--nu-light) 100%);
   color: #fff;
-  padding: calc(18px + env(safe-area-inset-top)) 16px 22px;
+  padding: calc(28px + env(safe-area-inset-top)) 16px 20px;
   border-radius: 0 0 28px 28px;
   box-shadow: var(--shadow-md);
 }
@@ -313,18 +320,16 @@ body.dark-mode .role-tab { color: #cbd5e1; }
   gap: 8px;
   min-width: 0;
   flex: 1;
-  overflow: hidden;
 }
 
 .brand-text {
   min-width: 0;
   flex: 1;
-  overflow: hidden;
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--nu-gold);
@@ -332,25 +337,25 @@ body.dark-mode .role-tab { color: #cbd5e1; }
   flex-shrink: 0;
 }
 
-.brand-label { font-size: 0.62rem; letter-spacing: 1px; opacity: 0.85; font-weight: 700; }
-.brand-name { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-user { font-size: 0.72rem; opacity: 0.92; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-label { font-size: 0.6rem; letter-spacing: 0.8px; opacity: 0.85; font-weight: 700; line-height: 1.2; }
+.brand-name { font-size: clamp(0.75rem, 3.3vw, 0.95rem); font-weight: 800; letter-spacing: 0.1px; line-height: 1.25; }
+.brand-user { font-size: clamp(0.68rem, 2.8vw, 0.76rem); opacity: 0.92; margin-top: 2px; line-height: 1.2; }
 
 .header-actions {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .icon-btn {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   border: none;
   background: rgba(255, 255, 255, 0.18);
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.85rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -359,10 +364,10 @@ body.dark-mode .role-tab { color: #cbd5e1; }
 
 .notif-dot {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 8px;
-  height: 8px;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #4ade80;
   border: 1.5px solid var(--nu-dark);
@@ -391,11 +396,20 @@ body.dark-mode .role-tab { color: #cbd5e1; }
 }
 
 /* MAIN CONTENT */
+#appScreen {
+  width: 100%;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
 .container {
   max-width: 540px;
   margin: 0 auto;
-  padding: 18px 16px;
-  overflow-x: hidden;
+  padding: 18px 16px calc(90px + env(safe-area-inset-bottom));
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .section-tag {
@@ -668,6 +682,7 @@ body.dark-mode .nav-btn.active { color: #4ade80; }
   padding: 20px;
   max-height: 90dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-head {
